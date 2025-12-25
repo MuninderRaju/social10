@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Paper-2 Social Civics - Part 10</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e3f2fd; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1565c0, #1e88e5); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #bbdefb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #90caf9; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #1565c0; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e3f2fd; border-color: #1565c0; }
+        #submit-btn { width: 100%; padding: 15px; background: #1565c0; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #1565c0; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-2: Social Studies (Civics)</h1>
+        <p>Part 10: భారత రాజ్యాంగం - ప్రాథమిక హక్కులు - విధులు</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #0d47a1; font-size: 1.2rem;">Time: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #1565c0;">Civics Part 10 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "భారత రాజ్యాంగ ముసాయిదా కమిటీ చైర్మన్ ఎవరు? | Who was the Chairman of the Drafting Committee?", options: ["డా. రాజేంద్ర ప్రసాద్", "డా. బి.ఆర్. అంబేద్కర్ | Dr. B.R. Ambedkar", "జవహర్ లాల్ నెహ్రూ", "సర్దార్ పటేల్"], correct: 1 },
+        { q: "భారత రాజ్యాంగం ఎప్పుడు అమలులోకి వచ్చింది? | When did the Indian Constitution come into force?", options: ["1947 ఆగస్టు 15", "1949 నవంబర్ 26", "1950 జనవరి 26 | Jan 26, 1950", "1951 జనవరి 1"], correct: 2 },
+        { q: "ప్రపంచంలోనే అత్యంత సుదీర్ఘమైన లిఖిత రాజ్యాంగం ఏ దేశానిది? | Which country has the world's lengthiest written constitution?", options: ["అమెరికా", "బ్రిటన్", "భారతదేశం | India", "కెనడా"], correct: 2 },
+        { q: "రాజ్యాంగంలోని ఏ భాగాన్ని 'రాజ్యాంగ ఆత్మ'గా పిలుస్తారు? | Which part is called the 'Soul of the Constitution'?", options: ["ప్రాథమిక హక్కులు", "ఆదేశిక సూత్రాలు", "పీఠిక (Preamble) | Preamble", "ప్రాథమిక విధులు"], correct: 2 },
+        { q: "ప్రస్తుతం భారత రాజ్యాంగం కల్పించిన ప్రాథమిక హక్కులు ఎన్ని? | How many Fundamental Rights are currently in the Constitution?", options: ["5", "6 | 6", "7", "11"], correct: 1 },
+        { q: "ప్రాథమిక హక్కులను రాజ్యాంగంలోని ఏ భాగంలో పొందుపరిచారు? | In which part are Fundamental Rights mentioned?", options: ["భాగం 1", "భాగం 2", "భాగం 3 | Part III", "భాగం 4"], correct: 2 },
+        { q: "ఆస్తి హక్కు (Right to Property) ను ప్రాథమిక హక్కుల నుండి ఏ సవరణ ద్వారా తొలగించారు?", options: ["42వ సవరణ", "44వ సవరణ | 44th Amendment", "52వ సవరణ", "86వ సవరణ"], correct: 1 },
+        { q: "రాజ్యాంగ పరిహార హక్కు (Right to Constitutional Remedies) ఏ ఆర్టికల్ లో ఉంది?", options: ["ఆర్టికల్ 14", "ఆర్టికల్ 19", "ఆర్టికల్ 21", "ఆర్టికల్ 32 | Article 32"], correct: 3 },
+        { q: "భారత రాజ్యాంగంలో ప్రాథమిక విధులను ఏ దేశం నుండి గ్రహించారు? | Fundamental Duties were borrowed from which country?", options: ["అమెరికా", "రష్యా (USSR) | USSR", "బ్రిటన్", "ఐర్లాండ్"], correct: 1 },
+        { q: "ప్రస్తుతం రాజ్యాంగంలో ఉన్న ప్రాథమిక విధుల సంఖ్య ఎంత? | How many Fundamental Duties are there now?", options: ["6", "10", "11 | 11", "12"], correct: 2 },
+        { q: "రాజ్య విధాన ఆదేశిక సూత్రాలను ఏ దేశ రాజ్యాంగం నుండి తీసుకున్నారు?", options: ["కెనడా", "ఐర్లాండ్ | Ireland", "దక్షిణ ఆఫ్రికా", "జర్మనీ"], correct: 1 },
+        { q: "ఆర్టికల్ 17 దేనిని నిషేధిస్తుంది? | What does Article 17 abolish?", options: ["బాలకార్మిక వ్యవస్థ", "అస్పృశ్యత (Untouchability) | Untouchability", "వరకట్నం", "సతీ సహగమనం"], correct: 1 },
+        { q: "6 నుండి 14 ఏళ్ల పిల్లలకు ఉచిత నిర్బంధ విద్య కల్పించడం ఏ ఆర్టికల్ కిందకు వస్తుంది?", options: ["ఆర్టికల్ 21-A | Art 21-A", "ఆర్టికల్ 45", "ఆర్టికల్ 51-A", "ఆర్టికల్ 14"], correct: 0 },
+        { q: "భారత రాజ్యాంగ పరిషత్ కు శాశ్వత అధ్యక్షుడిగా ఎవరు ఎన్నికయ్యారు?", options: ["డా. బి.ఆర్. అంబేద్కర్", "డా. రాజేంద్ర ప్రసాద్ | Dr. Rajendra Prasad", "సచ్చిదానంద సిన్హా", "కె.ఎం. మున్షీ"], correct: 1 },
+        { q: "రాజ్యాంగ ప్రవేశిక (Preamble) లో 'సమాజవాద, లౌకిక' పదాలను ఏ సవరణ ద్వారా చేర్చారు?", options: ["42వ సవరణ | 42nd Amendment", "44వ సవరణ", "61వ సవరణ", "73వ సవరణ"], correct: 0 },
+        { q: "భారత రాజ్యాంగ సంరక్షకుడు (Guardian of the Constitution) ఎవరు?", options: ["రాష్ట్రపతి", "పార్లమెంట్", "సుప్రీంకోర్టు | Supreme Court", "ప్రధానమంత్రి"], correct: 2 },
+        { q: "ఓటు హక్కు వయస్సును 21 నుండి 18 ఏళ్లకు తగ్గించిన రాజ్యాంగ సవరణ?", options: ["42వ", "44వ", "61వ | 61st Amendment", "73వ"], correct: 2 },
+        { q: "ప్రాథమిక విధులను రాజ్యాంగంలో ఏ కమిటీ సూచనల మేరకు చేర్చారు?", options: ["సర్కారియా కమిషన్", "స్వరణ్ సింగ్ కమిటీ | Swaran Singh Committee", "వంశీ కమిటీ", "మండల్ కమిషన్"], correct: 1 },
+        { q: "ఆదేశిక సూత్రాలు రాజ్యాంగంలోని ఏ భాగంలో ఉన్నాయి? | Directive Principles are in which part?", options: ["భాగం 3", "భాగం 4 | Part IV", "భాగం 4-A", "భాగం 5"], correct: 1 },
+        { q: "గ్రామ పంచాయతీల ఏర్పాటు గురించి తెలిపే ఆర్టికల్ ఏది? | Which article mentions Village Panchayats?", options: ["ఆర్టికల్ 39", "ఆర్టికల్ 40 | Article 40", "ఆర్టికల్ 44", "ఆర్టికల్ 50"], correct: 1 },
+        { q: "రాజ్యాంగం ప్రకారం భారతదేశం ఒక?", options: ["మతపరమైన దేశం", "రాజరిక దేశం", "లౌకిక దేశం | Secular State", "కమ్యూనిస్టు దేశం"], correct: 2 },
+        { q: "జీవించే హక్కు (Right to Life) ఏ ఆర్టికల్ లో ఉంది?", options: ["ఆర్టికల్ 14", "ఆర్టికల్ 19", "ఆర్టికల్ 21 | Article 21", "ఆర్టికల్ 25"], correct: 2 },
+        { q: "చట్టం ముందు అందరూ సమానులే అని తెలిపే ఆర్టికల్? | Equality before law is mentioned in?", options: ["ఆర్టికల్ 14 | Article 14", "ఆర్టికల్ 15", "ఆర్టికల్ 16", "ఆర్టికల్ 18"], correct: 0 },
+        { q: "బాలకార్మిక వ్యవస్థను నిషేధించే ఆర్టికల్ ఏది? | Which article prohibits Child Labour?", options: ["ఆర్టికల్ 21", "ఆర్టికల్ 23", "ఆర్టికల్ 24 | Article 24", "ఆర్టికల్ 30"], correct: 2 },
+        { q: "రాజ్యాంగ పరిహార హక్కును 'రాజ్యాంగ హృదయం మరియు ఆత్మ' అన్నది ఎవరు?", options: ["నెహ్రూ", "అంబేద్కర్ | Dr. Ambedkar", "గాంధీ", "పటేల్"], correct: 1 },
+        { q: "ప్రజాస్వామ్యానికి 'నాలుగో స్తంభం' (Fourth Estate) అని దేనిని పిలుస్తారు?", options: ["శాసనసభ", "న్యాయవ్యవస్థ", "మీడియా/పత్రికారంగం | Media", "కార్యనిర్వాహక వర్గం"], correct: 2 },
+        { q: "భారత రాజ్యాంగాన్ని రూపొందించడానికి పట్టిన కాలం ఎంత?", options: ["2 ఏళ్లు, 11 నెలలు, 18 రోజులు | 2y, 11m, 18d", "3 ఏళ్లు", "1 ఏడు, 10 నెలలు", "4 ఏళ్లు"], correct: 0 },
+        { q: "రాజ్యాంగంలోని ఏ ఆర్టికల్ ప్రకారం రాష్ట్రపతి అత్యవసర పరిస్థితిని విధించవచ్చు?", options: ["ఆర్టికల్ 352 | Article 352", "ఆర్టికల్ 360", "ఆర్టికల్ 370", "ఆర్టికల్ 356"], correct: 0 },
+        { q: "ప్రాథమిక విధులను రాజ్యాంగంలో ఏ భాగంలో చేర్చారు?", options: ["భాగం 3", "భాగం 4", "భాగం 4-A | Part IV-A", "భాగం 5"], correct: 2 },
+        { q: "ఉమ్మడి పౌర స్మృతి (Uniform Civil Code) గురించి తెలిపే ఆర్టికల్?", options: ["ఆర్టికల్ 40", "ఆర్టికల్ 44 | Article 44", "ఆర్టికల్ 48", "ఆర్టికల్ 51"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q ${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
